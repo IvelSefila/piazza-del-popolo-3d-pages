@@ -14,7 +14,7 @@
 main,footer{width:min(1200px,calc(100% - 48px));margin-inline:auto}
 a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d78935;outline-offset:4px}
 header{margin:24px 0 36px;padding:0 0 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
-header .place{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}header a{font-size:.85rem}
+header .place{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}header a{font-size:.85rem}header nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:end}
 h1,h2{font:400 clamp(3.2rem,8vw,7.3rem)/.87 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.025em}
 h2{font-size:clamp(2.4rem,5vw,4.2rem)}p{margin:0}.lead{max-width:39ch;color:var(--muted);padding-bottom:3px}
 .intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:27px}
@@ -31,9 +31,6 @@ figcaption{padding:10px 8px 4px;color:var(--muted);font-size:.86rem}
 .explore-head{display:flex;justify-content:space-between;gap:15px;align-items:center}.controls{display:flex;gap:7px;flex-wrap:wrap}
 button{color:var(--dark);background:transparent;border:1px solid var(--line);padding:.65rem .95rem;border-radius:5px;font:inherit;cursor:pointer}
 button:hover{border-color:var(--accent)}button.primary,button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
-#stage{margin-top:18px;border-radius:6px;background:#dce7e2;overflow:hidden}
-model-viewer{display:block;width:100%;height:clamp(300px,54vw,590px);background:#dce7e2}
-#viewer-status{margin-top:10px;color:var(--muted);font-size:.86rem}
 footer{padding:25px 0 32px;margin-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
 [hidden]{display:none!important}
 @media(max-width:680px){main,footer{width:calc(100% - 28px)}header{margin:17px 0 25px}.intro,.explore-head{display:grid;gap:15px}.intro{margin-bottom:20px}.figure{padding:5px}.tag{top:8px}.tag.left{left:8px}.tag.right{right:8px}.explore{margin-top:24px;padding:15px}}
@@ -42,11 +39,19 @@ footer{padding:25px 0 32px;margin-top:24px;border-top:1px solid var(--line);colo
 #visita:fullscreen{margin:0;border:0;border-radius:0;display:flex;flex-direction:column}#visita:fullscreen #tour-stage{height:auto;min-height:0;flex:1}#visita:fullscreen #tour-controls{flex-shrink:0}#tour-stage:active{cursor:grabbing}#tour-stage:focus-visible{outline:3px solid #d78935}#tour-stage canvas{display:block}
 #tour-status{margin-top:10px;color:var(--muted);font-size:.86rem}#tour-controls button:disabled{opacity:.5;cursor:default}
 @media(max-width:680px){#tour-controls{gap:7px}#tour-controls button{font-size:.88rem;padding:.48rem .62rem}#tour-stage{height:360px}}
+#aerial-stage{width:min(100%,770px);margin:16px auto 0;aspect-ratio:45/38;border-radius:6px;overflow:hidden;background:#59666d;cursor:grab;touch-action:pan-y;user-select:none;max-height:650px}
+#aerial-stage:active{cursor:grabbing}#aerial-stage:focus-visible{outline:3px solid #d78935;outline-offset:3px}
+#aerial-image{display:block;width:100%;height:100%;object-fit:contain}
+.aerial-bar{width:min(100%,770px);display:flex;align-items:center;gap:8px;margin:10px auto 0}.aerial-bar button{min-width:44px}
+#aerial-status{min-width:6.5em;text-align:center;color:var(--muted);font-size:.84rem;font-variant-numeric:tabular-nums}
+#aerial-fullscreen{margin-left:auto}.aerial-tip{width:min(100%,770px);color:var(--muted);font-size:.84rem;margin:8px auto 0}
+#esplora:fullscreen{margin:0;border:0;border-radius:0;display:flex;flex-direction:column}#esplora:fullscreen #aerial-stage{width:100%;aspect-ratio:auto;max-height:none;min-height:0;flex:1}
+@media(max-width:680px){#esplora{padding:10px}#esplora .explore-head{padding-inline:3px}#aerial-stage{margin-top:12px}.aerial-bar{gap:4px}.aerial-bar button{font-size:.82rem;padding:.53rem .54rem}#aerial-status{min-width:5.7em;font-size:.76rem}#esplora:not(:fullscreen) #aerial-stage:is([data-angle="0"],[data-angle="1"],[data-angle="4"],[data-angle="5"]){aspect-ratio:16/9}#esplora:not(:fullscreen) #aerial-stage:is([data-angle="0"],[data-angle="1"],[data-angle="4"],[data-angle="5"]) img{object-fit:cover}}
 </style>
 </head>
 <body>
 <main>
-<header><span class="place">Savigliano · Piazza del Popolo</span><a href="#visita">Passeggiata a 360° ↓</a></header>
+<header><span class="place">Savigliano · Piazza del Popolo</span><nav aria-label="Viste della piazza"><a href="#visita">Passeggiata 360°</a><a href="#esplora">Vista aerea</a></nav></header>
 <div class="intro"><h1>La piazza,<br>oggi e domani.</h1><p class="lead">Confronta la piazza attuale con la proposta di parco attorno al monumento Arimondi.</p></div>
 <figure class="figure">
   <div class="compare" id="compare">
@@ -58,6 +63,26 @@ footer{padding:25px 0 32px;margin-top:24px;border-top:1px solid var(--line);colo
   </div>
   <figcaption>Trascina il divisore o usa le frecce della tastiera per confrontare le due viste.</figcaption>
 </figure>
+
+<section class="explore" id="esplora" aria-labelledby="titolo-aerea">
+  <div class="explore-head">
+    <h2 id="titolo-aerea">Vista aerea interattiva</h2>
+    <div class="controls" role="group" aria-label="Configurazione della piazza dall’alto">
+      <button type="button" data-aerial-state="oggi" aria-pressed="false">Oggi</button>
+      <button type="button" data-aerial-state="parco" aria-pressed="true">Parco</button>
+    </div>
+  </div>
+  <div id="aerial-stage" tabindex="0" role="region" aria-label="Vista della piazza da otto angolazioni. Usa le frecce per ruotare." data-angle="0" data-state="parco">
+    <img id="aerial-image" src="./media/aerea/parco-0.webp" loading="lazy" decoding="async" draggable="false" width="900" height="760" alt="Vista aerea del progetto di parco">
+  </div>
+  <div class="aerial-bar">
+    <button type="button" id="aerial-prev" aria-label="Angolo precedente">←</button>
+    <span id="aerial-status" role="status">Vista 1 di 8</span>
+    <button type="button" id="aerial-next" aria-label="Angolo successivo">→</button>
+    <button type="button" id="aerial-fullscreen">Schermo intero</button>
+  </div>
+  <p class="aerial-tip">Scorri l’immagine o usa le frecce per cambiare angolo.</p>
+</section>
 <section class="explore" id="visita" aria-labelledby="titolo-visita">
   <div class="explore-head"><h2 id="titolo-visita">Passeggiata a 360°</h2>
     <button class="primary" type="button" id="tour-start">Entra nella piazza</button>
@@ -81,60 +106,12 @@ footer{padding:25px 0 32px;margin-top:24px;border-top:1px solid var(--line);colo
   <div id="tour-stage" tabindex="0" role="region" aria-label="Panorama, usa le frecce per ruotare" hidden></div>
   <p id="tour-status" role="status">Visita il monumento, la gelateria e il lato verso l’Ala con viste panoramiche da Blender.</p>
 </section>
-<section class="explore" id="esplora" aria-labelledby="titolo-3d">
-  <div class="explore-head"><h2>Modello 3D dall’alto</h2>
-    <button class="primary" type="button" id="start">Carica il modello 3D</button>
-    <div class="controls" id="modes" hidden>
-      <button type="button" data-mode="oggi" aria-pressed="false">Oggi</button>
-      <button type="button" data-mode="parco" aria-pressed="true">Parco</button>
-    </div>
-  </div>
-  <div id="stage" hidden></div>
-  <p id="viewer-status" role="status">Ruota la piazza e avvicinati ai dettagli. Il modello si carica su richiesta.</p>
-</section>
 </main>
 <footer>Studio di riqualificazione · Savigliano · <a href="./crediti.html">Crediti delle risorse</a></footer>
 <script type="module">
 const split = document.querySelector('#split');
 split.addEventListener('input', () => document.querySelector('#compare').style.setProperty('--cut', split.value + '%'));
-const stage = document.querySelector('#stage');
-const status = document.querySelector('#viewer-status');
-const start = document.querySelector('#start');
-const modes = document.querySelector('#modes');
-let viewer;
-function show(mode) {
-  status.textContent = 'Caricamento del modello…';
-  viewer.setAttribute('alt', mode === 'oggi' ? 'Piazza del Popolo oggi' : 'Proposta di parco in Piazza del Popolo');
-  viewer.setAttribute('src', './media/' + mode + '.glb');
-  for (const button of modes.querySelectorAll('button')) button.setAttribute('aria-pressed', String(mode === button.dataset.mode));
-}
-start.addEventListener('click', async () => {
-  start.disabled = true;
-  status.textContent = 'Avvio del visualizzatore…';
-  try {
-    await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js');
-    viewer = document.createElement('model-viewer');
-    viewer.setAttribute('camera-controls', '');
-    viewer.setAttribute('interaction-prompt', 'none');
-    viewer.setAttribute('touch-action', 'pan-y');
-    viewer.setAttribute('camera-orbit', '35deg 55deg 175m');
-    viewer.setAttribute('field-of-view', '42deg');
-    viewer.setAttribute('shadow-intensity', '.9');
-    viewer.setAttribute('loading', 'eager');
-    viewer.addEventListener('load', () => { status.textContent = 'Trascina per ruotare. Usa lo scroll o due dita per avvicinarti.'; });
-    viewer.addEventListener('error', () => { status.textContent = 'Impossibile caricare il modello. Riprova o usa il confronto qui sopra.'; });
-    stage.replaceChildren(viewer);
-    stage.hidden = false;
-    modes.hidden = false;
-    start.hidden = true;
-    show('parco');
-    modes.querySelector('[data-mode="parco"]').focus();
-  } catch {
-    start.disabled = false;
-    status.textContent = 'Il visualizzatore non è disponibile. Riprova o usa il confronto qui sopra.';
-  }
-});
-modes.addEventListener('click', event => { const mode = event.target.dataset.mode; if (mode) show(mode); });
 </script>
+<script type="module" src="./aerea.js"></script>
 <script type="module" src="./visita.js"></script></body>
 </html>
