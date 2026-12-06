@@ -37,11 +37,16 @@ model-viewer{display:block;width:100%;height:clamp(300px,54vw,590px);background:
 footer{padding:25px 0 32px;margin-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
 [hidden]{display:none!important}
 @media(max-width:680px){main,footer{width:calc(100% - 28px)}header{margin:17px 0 25px}.intro,.explore-head{display:grid;gap:15px}.intro{margin-bottom:20px}.figure{padding:5px}.tag{top:8px}.tag.left{left:8px}.tag.right{right:8px}.explore{margin-top:24px;padding:15px}}
+#tour-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 10px}
+#tour-stage{height:clamp(340px,52vw,650px);background:#304541;border-radius:6px;overflow:hidden;cursor:grab;touch-action:none;outline-offset:3px}
+#visita:fullscreen{margin:0;border:0;border-radius:0;display:flex;flex-direction:column}#visita:fullscreen #tour-stage{height:auto;min-height:0;flex:1}#visita:fullscreen #tour-controls{flex-shrink:0}#tour-stage:active{cursor:grabbing}#tour-stage:focus-visible{outline:3px solid #d78935}#tour-stage canvas{display:block}
+#tour-status{margin-top:10px;color:var(--muted);font-size:.86rem}#tour-controls button:disabled{opacity:.5;cursor:default}
+@media(max-width:680px){#tour-controls{gap:7px}#tour-controls button{font-size:.88rem;padding:.48rem .62rem}#tour-stage{height:360px}}
 </style>
 </head>
 <body>
 <main>
-<header><span class="place">Savigliano · Piazza del Popolo</span><a href="#esplora">Esplora in 3D ↓</a></header>
+<header><span class="place">Savigliano · Piazza del Popolo</span><a href="#visita">Passeggiata a 360° ↓</a></header>
 <div class="intro"><h1>La piazza,<br>oggi e domani.</h1><p class="lead">Confronta la piazza attuale con la proposta di parco attorno al monumento Arimondi.</p></div>
 <figure class="figure">
   <div class="compare" id="compare">
@@ -53,8 +58,31 @@ footer{padding:25px 0 32px;margin-top:24px;border-top:1px solid var(--line);colo
   </div>
   <figcaption>Trascina il divisore o usa le frecce della tastiera per confrontare le due viste.</figcaption>
 </figure>
+<section class="explore" id="visita" aria-labelledby="titolo-visita">
+  <div class="explore-head"><h2 id="titolo-visita">Passeggiata a 360°</h2>
+    <button class="primary" type="button" id="tour-start">Entra nella piazza</button>
+  </div>
+  <div id="tour-controls" hidden>
+    <div class="controls" role="group" aria-label="Configurazione">
+      <button type="button" data-state="oggi" aria-pressed="false">Oggi</button>
+      <button type="button" data-state="parco" aria-pressed="true">Parco</button>
+    </div>
+    <div class="controls" role="group" aria-label="Tappe della visita">
+      <button type="button" data-stop="monumento" aria-pressed="true">Monumento</button>
+      <button type="button" data-stop="gelateria" aria-pressed="false">Gelateria</button>
+      <button type="button" data-stop="piazza" aria-pressed="false">Lato Ala</button>
+    </div>
+    <div class="controls" role="group" aria-label="Ingrandimento">
+      <button type="button" id="tour-out" aria-label="Allontana">−</button>
+      <button type="button" id="tour-in" aria-label="Avvicina">+</button>
+      <button type="button" id="tour-fullscreen">Schermo intero</button>
+    </div>
+  </div>
+  <div id="tour-stage" tabindex="0" role="region" aria-label="Panorama, usa le frecce per ruotare" hidden></div>
+  <p id="tour-status" role="status">Visita il monumento, la gelateria e il lato verso l’Ala con viste panoramiche da Blender.</p>
+</section>
 <section class="explore" id="esplora" aria-labelledby="titolo-3d">
-  <div class="explore-head"><h2>Esplora in 3D</h2>
+  <div class="explore-head"><h2>Modello 3D dall’alto</h2>
     <button class="primary" type="button" id="start">Carica il modello 3D</button>
     <div class="controls" id="modes" hidden>
       <button type="button" data-mode="oggi" aria-pressed="false">Oggi</button>
@@ -108,5 +136,5 @@ start.addEventListener('click', async () => {
 });
 modes.addEventListener('click', event => { const mode = event.target.dataset.mode; if (mode) show(mode); });
 </script>
-</body>
+<script type="module" src="./visita.js"></script></body>
 </html>
