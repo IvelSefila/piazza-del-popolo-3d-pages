@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Confronta Piazza del Popolo a Savigliano con la proposta di trasformazione in parco.">
+<title>Piazza del Popolo · Savigliano</title><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#172a2c;--paper:#eef3f1;--panel:#f8faf8;--line:#b8c9c4;--accent:#116252;--dark:#163c39;--muted:#46615e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 1rem/1.5 "DM Sans",system-ui,sans-serif}
+main,footer{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d78935;outline-offset:4px}
+header{margin:24px 0 36px;padding:0 0 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+header .place{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}header a{font-size:.85rem}
+h1,h2{font:400 clamp(3.2rem,8vw,7.3rem)/.87 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.025em}
+h2{font-size:clamp(2.4rem,5vw,4.2rem)}p{margin:0}.lead{max-width:39ch;color:var(--muted);padding-bottom:3px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:27px}
+.figure{margin:0;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
+.compare{position:relative;isolation:isolate;aspect-ratio:12/7;overflow:hidden;border-radius:6px;background:#536965}
+.compare img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.compare .before{clip-path:inset(0 calc(100% - var(--cut,50%)) 0 0)}
+.line{position:absolute;left:var(--cut,50%);height:100%;width:2px;background:#fff;top:0;transform:translateX(-50%);pointer-events:none}
+.knob{position:absolute;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--panel);color:var(--dark);font-size:20px;box-shadow:0 2px 12px #163c3966}
+.tag{position:absolute;top:14px;background:var(--panel);color:var(--dark);padding:5px 12px;border-radius:4px;font-size:.81rem;font-weight:700}.tag.left{left:14px}.tag.right{right:14px}
+#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.compare:focus-within{outline:3px solid #d78935;outline-offset:3px}
+figcaption{padding:10px 8px 4px;color:var(--muted);font-size:.86rem}
+.explore{margin-top:42px;padding:24px;border:1px solid var(--line);background:var(--panel);border-radius:11px}
+.explore-head{display:flex;justify-content:space-between;gap:15px;align-items:center}.controls{display:flex;gap:7px;flex-wrap:wrap}
+button{color:var(--dark);background:transparent;border:1px solid var(--line);padding:.65rem .95rem;border-radius:5px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--accent)}button.primary,button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+#stage{margin-top:18px;border-radius:6px;background:#dce7e2;overflow:hidden}
+model-viewer{display:block;width:100%;height:clamp(300px,54vw,590px);background:#dce7e2}
+#viewer-status{margin-top:10px;color:var(--muted);font-size:.86rem}
+footer{padding:25px 0 32px;margin-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+[hidden]{display:none!important}
+@media(max-width:680px){main,footer{width:calc(100% - 28px)}header{margin:17px 0 25px}.intro,.explore-head{display:grid;gap:15px}.intro{margin-bottom:20px}.figure{padding:5px}.tag{top:8px}.tag.left{left:8px}.tag.right{right:8px}.explore{margin-top:24px;padding:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="place">Savigliano · Piazza del Popolo</span><a href="#esplora">Esplora in 3D ↓</a></header>
+<div class="intro"><h1>La piazza,<br>oggi e domani.</h1><p class="lead">Confronta la piazza attuale con la proposta di parco attorno al monumento Arimondi.</p></div>
+<figure class="figure">
+  <div class="compare" id="compare">
+    <img src="./media/parco.webp" alt="Vista aerea della proposta con alberi, percorsi e fontana" width="1440" height="840" fetchpriority="high">
+    <img class="before" src="./media/oggi.webp" alt="Vista aerea della piazza attuale con asfalto e parcheggi" width="1440" height="840" fetchpriority="high">
+    <span class="tag left">Oggi</span><span class="tag right">Proposta</span>
+    <div class="line" aria-hidden="true"><span class="knob">↔</span></div>
+    <input id="split" type="range" min="0" max="100" value="50" aria-label="Percentuale visibile della piazza attuale">
+  </div>
+  <figcaption>Trascina il divisore o usa le frecce della tastiera per confrontare le due viste.</figcaption>
+</figure>
+<section class="explore" id="esplora" aria-labelledby="titolo-3d">
+  <div class="explore-head"><h2>Esplora in 3D</h2>
+    <button class="primary" type="button" id="start">Carica il modello 3D</button>
+    <div class="controls" id="modes" hidden>
+      <button type="button" data-mode="oggi" aria-pressed="false">Oggi</button>
+      <button type="button" data-mode="parco" aria-pressed="true">Parco</button>
+    </div>
+  </div>
+  <div id="stage" hidden></div>
+  <p id="viewer-status" role="status">Ruota la piazza e avvicinati ai dettagli. Il modello si carica su richiesta.</p>
+</section>
+</main>
+<footer>Studio di riqualificazione · Savigliano · <a href="./crediti.html">Crediti delle risorse</a></footer>
+<script type="module">
+const split = document.querySelector('#split');
+split.addEventListener('input', () => document.querySelector('#compare').style.setProperty('--cut', split.value + '%'));
+const stage = document.querySelector('#stage');
+const status = document.querySelector('#viewer-status');
+const start = document.querySelector('#start');
+const modes = document.querySelector('#modes');
+let viewer;
+function show(mode) {
+  status.textContent = 'Caricamento del modello…';
+  viewer.setAttribute('alt', mode === 'oggi' ? 'Piazza del Popolo oggi' : 'Proposta di parco in Piazza del Popolo');
+  viewer.setAttribute('src', './media/' + mode + '.glb');
+  for (const button of modes.querySelectorAll('button')) button.setAttribute('aria-pressed', String(mode === button.dataset.mode));
+}
+start.addEventListener('click', async () => {
+  start.disabled = true;
+  status.textContent = 'Avvio del visualizzatore…';
+  try {
+    await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js');
+    viewer = document.createElement('model-viewer');
+    viewer.setAttribute('camera-controls', '');
+    viewer.setAttribute('interaction-prompt', 'none');
+    viewer.setAttribute('touch-action', 'pan-y');
+    viewer.setAttribute('camera-orbit', '35deg 55deg 175m');
+    viewer.setAttribute('field-of-view', '42deg');
+    viewer.setAttribute('shadow-intensity', '.9');
+    viewer.setAttribute('loading', 'eager');
+    viewer.addEventListener('load', () => { status.textContent = 'Trascina per ruotare. Usa lo scroll o due dita per avvicinarti.'; });
+    viewer.addEventListener('error', () => { status.textContent = 'Impossibile caricare il modello. Riprova o usa il confronto qui sopra.'; });
+    stage.replaceChildren(viewer);
+    stage.hidden = false;
+    modes.hidden = false;
+    start.hidden = true;
+    show('parco');
+    modes.querySelector('[data-mode="parco"]').focus();
+  } catch {
+    start.disabled = false;
+    status.textContent = 'Il visualizzatore non è disponibile. Riprova o usa il confronto qui sopra.';
+  }
+});
+modes.addEventListener('click', event => { const mode = event.target.dataset.mode; if (mode) show(mode); });
+</script>
+</body>
+</html>
